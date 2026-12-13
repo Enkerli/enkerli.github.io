@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moved: MTILT Suite</title>
+<script>
+  // The suite's site moved from /music-suite/ to /mtilt-suite/ when the repo was
+  // renamed (Enkerli/music-suite → Enkerli/mtilt-suite). GitHub doesn't redirect
+  // project Pages, so this user-site 404 page does: same path, query and #hash,
+  // which keeps Twirl's share codes and the doc links working.
+  (function () {
+    var old = /^\/music-suite(?=\/|$)/;
+    if (old.test(location.pathname)) {
+      location.replace(location.pathname.replace(old, "/mtilt-suite") + location.search + location.hash);
+    }
+  })();
+</script>
+<style>
+  body { font: 1.1rem/1.5 system-ui, sans-serif; max-width: 36rem; margin: 4rem auto; padding: 0 1rem; }
+</style>
+</head>
+<body>
+  <h1 id="title">Page not found</h1>
+  <p id="moved" hidden>The MTILT Suite moved to
+    <a id="newlink" href="https://enkerli.github.io/mtilt-suite/">enkerli.github.io/mtilt-suite</a>.
+    If you aren't taken there, follow the link.</p>
+  <p><a href="https://enkerli.github.io/mtilt-suite/">MTILT Suite</a></p>
+  <script>
+    // Without the redirect (scripts off, or a slow browser), show where to go.
+    if (/^\/music-suite(\/|$)/.test(location.pathname)) {
+      var to = location.pathname.replace(/^\/music-suite/, "/mtilt-suite") + location.search + location.hash;
+      document.getElementById("title").textContent = "Moved";
+      document.getElementById("moved").hidden = false;
+      document.getElementById("newlink").href = to;
+    }
+  </script>
+</body>
+</html>
